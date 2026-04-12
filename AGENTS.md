@@ -8,6 +8,28 @@
 - **UI 组件**: shadcn/ui (基于 Radix UI)
 - **Styling**: Tailwind CSS 4
 
+## 项目功能
+
+### Grafana to Kibana Dashboard Migration Tool
+
+将 Prometheus-based Grafana dashboards 转换为 Elasticsearch-compatible Kibana visualizations。
+
+**核心功能**：
+1. **Dashboard 上传**：支持粘贴或上传 Grafana Dashboard JSON 文件
+2. **PromQL 转换**：使用 LLM 将 PromQL 查询转换为 Elasticsearch Query DSL
+3. **配置管理**：配置 Elasticsearch 连接信息（URL、Index Pattern、Time Field）
+4. **导出功能**：生成 Kibana NDJSON 格式的导出文件
+
+**API 路由**：
+- `POST /api/convert` - 将 PromQL 查询转换为 Elasticsearch DSL
+
+**转换规则**：
+- metric names 转换为 ES field names（如 `node_cpu_usage` -> `node.cpu.usage`）
+- `rate()` -> `date_histogram` + aggregations
+- `sum()|avg()|max()|min()` -> ES aggregations
+- label matchers -> `term`/`regexp` queries
+- time range `[5m]` -> `range` query
+
 ## 目录结构
 
 ```
